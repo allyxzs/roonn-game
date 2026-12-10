@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roonn: Caça às Estrelas ⭐ — jogo pixel art do Roonn</title>
+  <meta name="description" content="Roonn: Caça às Estrelas — jogo pixel art. Mova a estrelinha azul, colete estrelas douradas, desvie das nuvens escuras e bata seu recorde." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/roonn-pixel.svg" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/roonn-pixel.svg" alt="Roonn em pixel art, uma estrelinha azul" class="brand-star" />
+      <div>
+        <h1>roonn: caça às estrelas</h1>
+        <p>jogo pixel art — criado por roonn e Allyson</p>
+      </div>
+    </div>
+    <button id="soundBtn" class="btn-secondary" type="button" aria-label="Ligar ou desligar o som">🔊 SOM: ON</button>
+  </header>
+
+  <main class="container">
+    <section class="hud">
+      <div class="hud-item"><span>Pontos</span><strong id="score">0</strong></div>
+      <div class="hud-item"><span>Recorde</span><strong id="highScore">0</strong></div>
+      <div class="hud-item"><span>Nível</span><strong id="level">1</strong></div>
+      <div class="hud-item"><span>Vidas</span><strong id="lives">💙💙💙</strong></div>
+    </section>
+
+    <section class="game-wrap">
+      <canvas id="game" width="240" height="320" aria-label="Área do jogo Caça às Estrelas em pixel art"></canvas>
+
+      <div id="overlay" class="overlay">
+        <img src="assets/roonn-pixel.svg" alt="Roonn" class="overlay-star" />
+        <h2 id="overlayTitle">Caça às Estrelas ⭐</h2>
+        <p id="overlayText">Mova o Roonn com ← →, com o mouse ou com o dedo. Colete estrelas douradas, gemas e corações. Desvie das nuvens escuras!</p>
+        <p class="legend">
+          <span>⭐ +10</span> <span>◆ +15</span> <span>♥ +25 e +1 vida</span> <span>☁️ −1 vida</span>
+        </p>
+        <button id="startBtn" class="btn-primary big" type="button">▶ COMEÇAR</button>
+        <p class="hint">Espaço começa / pausa · P pausa · ← → ou A / D movem</p>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="leftBtn" class="control-btn" type="button" aria-label="Mover para a esquerda">◀</button>
+      <button id="pauseBtn" class="btn-secondary" type="button">⏸ PAUSAR</button>
+      <button id="rightBtn" class="control-btn" type="button" aria-label="Mover para a direita">▶</button>
+    </section>
+
+    <section class="card howto">
+      <h3>Como jogar</h3>
+      <ul>
+        <li><strong>Objetivo:</strong> coletar o máximo de estrelas em 60 segundos — ou sobreviver o quanto conseguir no modo infinito.</li>
+        <li><strong>Modo:</strong> escolha abaixo: 60 segundos (padrão) ou infinito, com 3 vidas.</li>
+        <li><strong>Nível:</strong> a cada 100 pontos o jogo fica mais rápido e caem mais itens.</li>
+        <li><strong>Pixel art:</strong> o jogo roda num canvas de 240×320 e é ampliado sem suavizar — cada pixel fica quadradinho, como nos jogos antigos.</li>
+        <li><strong>Recorde:</strong> fica salvo no seu navegador, mesmo se fechar a página.</li>
+      </ul>
+      <div class="mode-row">
+        <label><input type="radio" name="mode" value="60" checked /> 60 segundos</label>
+        <label><input type="radio" name="mode" value="endless" /> Infinito (3 vidas)</label>
+        <button id="resetScoreBtn" class="link-btn" type="button">Zerar recorde</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Feito com 💙 pelo <strong>roonn</strong> e pela <strong>Allyson</strong> · Sem login, sem backend — seu recorde fica só no seu navegador.</p>
+    <p><a href="https://github.com/allyxzs/roonn-game">Ver no GitHub</a></p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
